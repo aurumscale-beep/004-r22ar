@@ -241,6 +241,18 @@
 
     botaoWhats.setAttribute("href", linkWhatsApp(montarMensagem(dados)));
 
+    if (typeof window.r22Track === "function") {
+      window.r22Track("calculadora_resultado", {
+        area_m2: area.valor,
+        pessoas: dados.pessoas,
+        eletronicos: dados.eletronicos,
+        janelas: dados.janelas,
+        sol: sol,
+        btu_estimado: Math.round(btu),
+        capacidade_sugerida: capacidade || 0,
+      });
+    }
+
     resultado.hidden = false;
     if (resultado.scrollIntoView) {
       var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

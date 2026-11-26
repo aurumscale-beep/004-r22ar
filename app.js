@@ -25,16 +25,40 @@
   });
 
   /* ---------------------------------------------------------------------
+     Google Tag Manager: eventos para as tags de conversão
+     O GTM já cria o dataLayer; aqui só empilhamos eventos nomeados.
+     --------------------------------------------------------------------- */
+  function track(evento, dados) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(Object.assign({ event: evento }, dados || {}));
+  }
+  window.r22Track = track;
+
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest ? event.target.closest("[data-whatsapp], #calc-wa") : null;
+    if (!link) return;
+    const secao = link.closest("section[id]");
+    track("whatsapp_click", {
+      origem: secao ? secao.id : "topo",
+      rotulo: (link.textContent || "").trim().slice(0, 60),
+    });
+  });
+
+  /* ---------------------------------------------------------------------
      Rolagem suave para âncoras existentes (blocos futuros)
      --------------------------------------------------------------------- */
   document.querySelectorAll('a[href^="#"]:not([data-whatsapp])').forEach(function (link) {
     link.addEventListener("click", function (event) {
-      const id = link.getAttribute("href");
-      if (!id || id === "#") {
+      const href = link.getAttribute("href") || "";
+      // O botão da calculadora começa em "#" e depois recebe o link do WhatsApp.
+      // Se o href deixou de ser âncora, o navegador segue o link normalmente.
+      if (href.charAt(0) !== "#") return;
+      const id = href.slice(1);
+      if (!id) {
         event.preventDefault();
         return;
       }
-      const target = document.querySelector(id);
+      const target = document.getElementById(id);
       if (!target) {
         event.preventDefault();
         return;
