@@ -36,6 +36,8 @@ Janelas têm coeficiente 0 (aparecem no resumo, não somam). Pessoas contam toda
 6. A calculadora aceita área digitada com vírgula ou ponto; o cliente não quer apertar botão para digitar metros quadrados.
 7. Publicar sempre nas duas frentes: Manus e GitHub Pages. Nenhuma alteração fica só em uma.
 
+**Google Tag Manager.** O site tem o contêiner `GTM-KSL3M9LL` instalado no `<head>` (logo após o `<meta charset>`) e o `noscript` imediatamente após `<body>`. Não remova, não duplique e não mova para o fim da página. O site empilha dois eventos no `dataLayer`: `whatsapp_click` (com `origem` e `rotulo`) e `calculadora_resultado` (com área, pessoas, janelas, eletrônicos, sol, BTU estimado e capacidade sugerida). Detalhes em `documentos/09-GTM-E-EVENTOS.md`.
+
 **Ao alterar CSS ou JS, suba a versão na URL** em `index.html` (`styles.css?v=48`, `config.js?v=3`, `calculadora.js?v=2`), senão o navegador do cliente mantém o arquivo antigo em cache.
 
 **Publicação.** Instruções completas em `documentos/05-PUBLICACAO-E-DOMINIO.md`. No GitHub, o repositório é `aurumscale-beep/004-r22ar`, branch `main`, e os arquivos ficam **achatados na raiz** com prefixo no nome (`img-*`, `img-marcas-*`, `img-pag-*`, `img-tipos-*`, `img-icone-*`, `fonts-*`, `styles.css`, `app.js`, `config.js`, `calculadora.js`) mais o `CNAME` com `r22arcondicionados.com.br`. A versão já achatada está em `site-github-pages/`; copie o conteúdo dela para a raiz do repositório em vez de refazer a transformação à mão.

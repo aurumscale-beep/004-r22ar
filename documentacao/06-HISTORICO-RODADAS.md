@@ -98,3 +98,13 @@ O cliente reparou que, ao simular um ambiente grande (estimativa 67.200 BTU/h), 
 Causa: a pílula da capacidade tem `display: inline-flex` na classe `.calc__res-cap`, e o `display` da classe vence o `[hidden]` do navegador. Resultado: ela continuava visível com o valor do cálculo anterior, porque o JavaScript só escondia via atributo e nunca limpava o texto.
 
 Correção: regra global `[hidden] { display: none !important; }` no topo do `styles.css`; `calculadora.js` passou a limpar `calc-cap` e `calc-obs` na troca de estado; e entrou uma nota discreta embaixo da pílula (“Menor capacidade da linha que cobre a estimativa.”) para deixar claro por que 15.200 BTU/h viram 18.000. Versões novas: `styles.css?v=49` e `calculadora.js?v=3`. Publicado no Manus (deploy 70404607) e no GitHub Pages (commit 4b05149).
+
+## Rodada 14 — Google Tag Manager
+
+O cliente pediu para instalar o GTM `GTM-KSL3M9LL`. O trecho enviado misturava o snippet do contêiner com o stub do `gtag` (que é de GA4), então foi usada a instalação oficial: snippet no `<head>`, logo após o `<meta charset>`, e `noscript` logo após `<body>`. O stub do `gtag` ficou de fora de propósito — o GA4 deve ser configurado dentro do GTM.
+
+Além do contêiner, o site passou a empilhar dois eventos no `dataLayer`: `whatsapp_click` (com `origem` e `rotulo`, em todos os botões, inclusive o do resultado da calculadora) e `calculadora_resultado` (com os dados do formulário, BTU estimado e capacidade sugerida). Documentado em `09-GTM-E-EVENTOS.md`.
+
+De quebra, foi corrigido um erro de console que existia desde a rodada 9: o botão "Pedir orçamento pelo WhatsApp" da calculadora nascia com `href="#"`, recebia o handler de rolagem suave e, depois de o JavaScript trocar o `href` para o link do WhatsApp, o handler tentava `document.querySelector("https://wa.me/...")` e lançava exceção a cada clique. O handler agora ignora links que deixaram de ser âncora e usa `getElementById`.
+
+Versões: `app.js?v=19` e `calculadora.js?v=4`. Publicado no Manus (deploy 70934879) e no GitHub Pages (commit cb8ce16).

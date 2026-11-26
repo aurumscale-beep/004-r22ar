@@ -32,7 +32,9 @@ r22-ar-condicionado-pacote/
 │   ├── 04-CONTEUDO-E-TEXTOS.md
 │   ├── 05-PUBLICACAO-E-DOMINIO.md
 │   ├── 06-HISTORICO-RODADAS.md
-│   └── 07-PROMPT-PARA-OUTRA-IA.md
+│   ├── 07-PROMPT-PARA-OUTRA-IA.md
+│   ├── 08-MANIFESTO-DE-ARQUIVOS.txt
+│   └── 09-GTM-E-EVENTOS.md
 ├── capturas/                   ← prints do site final (desktop e celular)
 └── originais/                  ← materiais que o cliente enviou
     ├── marca/ (logos R22 em várias versões)

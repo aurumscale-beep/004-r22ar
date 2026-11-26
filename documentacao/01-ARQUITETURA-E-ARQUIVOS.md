@@ -12,7 +12,8 @@ site/
     ├── css/styles.css         todos os estilos, organizados por seção (≈3.800 linhas)
     ├── js/
     │   ├── config.js          ÚNICO arquivo que o cliente precisa editar
-    │   ├── app.js             menu, animações de entrada, contadores, carrossel, FAQ, header
+    │   ├── app.js             menu, animações de entrada, contadores, carrossel, FAQ, header,
+    │   │                      helper r22Track (dataLayer) e evento whatsapp_click
     │   └── calculadora.js     calculadora de BTUs (validação, conta, mensagem do WhatsApp)
     ├── fonts/
     │   ├── inter-latin.woff2        texto corrido e títulos (variável, 100–900) — única fonte ativa
@@ -58,6 +59,7 @@ site/
 - Carrossel de comentários com setas.
 - Acordeão das dúvidas frequentes.
 - Botão fixo de WhatsApp.
+- Empilhamento de eventos no `dataLayer` do Google Tag Manager (`whatsapp_click`), ver documento 09.
 
 ## Convenções
 
